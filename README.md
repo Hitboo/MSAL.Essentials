@@ -79,7 +79,7 @@ This Module only supports minimal ways to get a MSAL token. For more complex tas
 
 Also good to know:
 
-- The interactive sign-in uses the system browser. The embedded web view and the Windows broker (WAM) are not included. A device code sign-in exists for compatibility, but is not recommended (see [Device code](#device-code-not-recommended)).
+- The interactive sign-in uses the system browser. The embedded web view is not included. The Windows broker (WAM) is not supported, because the package it needs (`Microsoft.Identity.Client.NativeInterop`) is no longer MIT licensed and may not be redistributed. See [MSAL.NET issue #6118](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/6118). WAM might be added once that package is available under the MIT License again (details in [Auth-Types.md](/docs/notes/Auth-Types.md#5-wam-broker-)). A device code sign-in exists for compatibility, but is not recommended (see [Device code](#device-code-not-recommended)).
 - The module compiles a small C# helper when it is imported, so it does not support PowerShell's Constrained Language Mode.
 - It is tested on Windows with Windows PowerShell 5.1 and PowerShell 7. Linux and macOS are not tested.
 - Tokens are only kept in memory for the current PowerShell session. Nothing is written to disk.

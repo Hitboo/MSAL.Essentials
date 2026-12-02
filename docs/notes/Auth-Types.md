@@ -57,13 +57,13 @@ The table sorts the options by **where your code runs**. The emojis are a rough 
 |---|---|---|
 | Service principals 😑 | Service principals 😑 | Service principals 😑 |
 | Managed identities 🙂 | Managed identities 🙂 (via Azure Arc) | Interactive auth 🙂 |
-| | Workload identity federation 🤩 | WAM broker 🤩 |
+| | Workload identity federation 🤩 | WAM broker 🤩 (not supported here, see section 5) |
 
 **The idea:** service principals work everywhere, but you have to manage a secret or certificate. Each column has a better option that removes that secret.
 
 ### Quick decision guide
 
-1. **Is a person at the keyboard?** Use **interactive auth**. On Windows, consider the **WAM broker** later.
+1. **Is a person at the keyboard?** Use **interactive auth**. The **WAM broker** would be the better choice on Windows, but MSAL.Essentials doesn't support it (see section 5).
 2. **Is the code running on an Azure resource** (VM, Function, App Service and so on)? Use a **managed identity**.
 3. **Is it on a non-Azure server you control?** Onboard the server to **Azure Arc** and use its managed identity.
 4. **Is it on a platform that issues its own identity tokens** (GitHub Actions, Azure DevOps, Kubernetes, AWS, GCP)? Use **workload identity federation**.
@@ -175,7 +175,9 @@ There are two common variants:
 - It must run in an **interactive user session**. A Windows service, Task Scheduler (unless it runs as the logged-in user) or **`runas`** "will result in errors by design."
 - To switch accounts, Microsoft suggests calling `AcquireTokenInteractive` again.
 
-**⚠️ Our own caveat.** In this project, WAM has been unreliable when the account you want **isn't the Windows user who is signed in**, for example a separate admin account. The docs don't document this exactly. What they do say fits it: silent SSO targets the current Windows account, and `runas` is unsupported by design. So make WAM **opt-in**, with a **fallback to the normal browser flow**.
+**In MSAL.Essentials: not supported, because of a license problem.** WAM needs the `Microsoft.Identity.Client.Broker` package, and that depends on `Microsoft.Identity.Client.NativeInterop`, which contains the interop DLL and the native `msalruntime.dll`. Up to version 0.20.4, NativeInterop was MIT licensed. Since 0.20.6 it comes with the proprietary Microsoft Software License Terms, whose section 3(e) says you may not "share, publish, distribute, or lease the software". Current Broker versions need 0.20.7 or later, so the module can't bundle WAM without distributing those files. The license change is discussed in [MSAL.NET issue #6118](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/6118), where Microsoft said it plans to switch the package back to MIT. WAM might be added once NativeInterop is available under the MIT License again.
+
+**⚠️ Our own caveat.** In this project, WAM has been unreliable when the account you want **isn't the Windows user who is signed in**, for example a separate admin account. The docs don't document this exactly. What they do say fits it: silent SSO targets the current Windows account, and `runas` is unsupported by design. So if WAM is added, it will be **opt-in**, with a **fallback to the normal browser flow**.
 
 **Practical notes.**
 - You need MSAL.NET **4.52.0 or later** plus the `Microsoft.Identity.Client.Broker` package ([WAM with MSAL.NET](https://learn.microsoft.com/entra/msal/dotnet/acquiring-tokens/desktop-mobile/wam)).
@@ -191,7 +193,7 @@ There are two common variants:
 | Managed identity | Azure resource or Arc server | No | Code runs in Azure or on an Arc server | ✅ Done |
 | Workload identity federation | App, trusted via an external issuer | No | GitHub Actions, Azure DevOps, Kubernetes, other clouds | ✅ Done |
 | Interactive | User | No | A human runs the tool | ✅ Done |
-| WAM broker | User (Windows account) | No | Windows desktop, SSO with the Windows account | Not yet |
+| WAM broker | User (Windows account) | No | Windows desktop, SSO with the Windows account | ❌ Not supported (license, see section 5) |
 
 ## Sources
 
