@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Documentation**
   - `docs/notes/Microsoft.Identity.Client-dependency.md` names 4.92.0 as the current MSAL.NET version, the one bundled in `src/lib`, instead of 4.90.1. Its direct dependencies are unchanged.
+  - The README and `docs/notes/Auth-Types.md` say that the WAM broker is not supported. Its native part, `Microsoft.Identity.Client.NativeInterop`, has been under proprietary license terms that forbid redistribution since version 0.20.6 ([MSAL.NET issue #6118](https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/issues/6118)). WAM might be added once that package is available under the MIT License again.
 
 ## [1.5.0] - 2026-11-23
 
