@@ -11,6 +11,7 @@ All of them are licensed under the MIT License. As the license requires, its tex
 | System.Text.Json | JSON | MIT | .NET Foundation and Contributors | <https://github.com/dotnet/runtime> |
 | System.Diagnostics.DiagnosticSource | Diagnostics | MIT | .NET Foundation and Contributors | <https://github.com/dotnet/runtime> |
 | System.Formats.Asn1 | ASN.1 data | MIT | .NET Foundation and Contributors | <https://github.com/dotnet/runtime> |
+| Microsoft.Bcl.Cryptography | Newer cryptographic primitives on .NET Framework and .NET Standard | MIT | .NET Foundation and Contributors | <https://github.com/dotnet/runtime> |
 | Microsoft.Bcl.AsyncInterfaces | Async interfaces on .NET Framework | MIT | .NET Foundation and Contributors | <https://github.com/dotnet/runtime> |
 | System.Buffers | Buffer pooling on .NET Framework | MIT | .NET Foundation and Contributors | <https://github.com/dotnet/runtime> |
 | System.Memory | `Span<T>` and `Memory<T>` on .NET Framework | MIT | .NET Foundation and Contributors | <https://github.com/dotnet/runtime> |
@@ -18,7 +19,7 @@ All of them are licensed under the MIT License. As the license requires, its tex
 | System.Runtime.CompilerServices.Unsafe | Low-level memory operations | MIT | .NET Foundation and Contributors | <https://github.com/dotnet/runtime> |
 | System.Text.Encodings.Web | Text encoders | MIT | .NET Foundation and Contributors | <https://github.com/dotnet/runtime> |
 | System.Threading.Tasks.Extensions | `ValueTask` on .NET Framework | MIT | .NET Foundation and Contributors | <https://github.com/dotnet/runtime> |
-| System.ValueTuple | Tuple types on .NET Framework | MIT | .NET Foundation and Contributors | <https://github.com/dotnet/runtime> |
+| System.Security.Cryptography.Cng | Windows CNG cryptography (PowerShell 7 only) | MIT | .NET Foundation and Contributors | <https://github.com/dotnet/runtime> |
 
 ## Microsoft Corporation
 
@@ -50,7 +51,7 @@ SOFTWARE.
 
 ## .NET Foundation and Contributors
 
-Applies to: System.Text.Json, System.Diagnostics.DiagnosticSource, System.Formats.Asn1, Microsoft.Bcl.AsyncInterfaces, System.Buffers, System.Memory, System.Numerics.Vectors, System.Runtime.CompilerServices.Unsafe, System.Text.Encodings.Web, System.Threading.Tasks.Extensions, System.ValueTuple
+Applies to: System.Text.Json, System.Diagnostics.DiagnosticSource, System.Formats.Asn1, Microsoft.Bcl.Cryptography, Microsoft.Bcl.AsyncInterfaces, System.Buffers, System.Memory, System.Numerics.Vectors, System.Runtime.CompilerServices.Unsafe, System.Security.Cryptography.Cng, System.Text.Encodings.Web, System.Threading.Tasks.Extensions
 
 ```text
 The MIT License (MIT)

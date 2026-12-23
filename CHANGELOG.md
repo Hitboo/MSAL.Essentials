@@ -6,26 +6,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Table of contents<!-- omit from toc -->
 
-- [\[1.5.2\] - 2026-12-19](#152---2026-12-19)
+- [\[1.5.3\] - 2026-12-23](#153---2026-12-23)
   - [Changed](#changed)
+- [\[1.5.2\] - 2026-12-19](#152---2026-12-19)
+  - [Changed](#changed-1)
 - [\[1.5.1\] - 2026-12-02](#151---2026-12-02)
   - [TL;DR](#tldr)
-  - [Changed](#changed-1)
+  - [Changed](#changed-2)
 - [\[1.5.0\] - 2026-11-23](#150---2026-11-23)
   - [TL;DR](#tldr-1)
   - [Added](#added)
-  - [Changed](#changed-2)
+  - [Changed](#changed-3)
 - [\[1.4.0\] - 2026-11-16](#140---2026-11-16)
   - [TL;DR](#tldr-2)
   - [Added](#added-1)
 - [\[1.3.1\] - 2026-11-10](#131---2026-11-10)
   - [Added](#added-2)
-  - [Changed](#changed-3)
+  - [Changed](#changed-4)
 - [\[1.3.0\] - 2026-11-08](#130---2026-11-08)
   - [TL;DR](#tldr-3)
   - [Added](#added-3)
 - [\[1.2.2\] - 2026-11-04](#122---2026-11-04)
-  - [Changed](#changed-4)
+  - [Changed](#changed-5)
 - [\[1.2.1\] - 2026-11-02](#121---2026-11-02)
   - [TL;DR](#tldr-4)
   - [Added](#added-4)
@@ -33,9 +35,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [\[1.2.0\] - 2026-10-24](#120---2026-10-24)
   - [TL;DR](#tldr-5)
   - [Added](#added-5)
-  - [Changed](#changed-5)
-- [\[1.1.1\] - 2026-10-23](#111---2026-10-23)
   - [Changed](#changed-6)
+- [\[1.1.1\] - 2026-10-23](#111---2026-10-23)
+  - [Changed](#changed-7)
 - [\[1.1.0\] - 2026-10-20](#110---2026-10-20)
   - [TL;DR](#tldr-6)
   - [Added](#added-6)
@@ -43,6 +45,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - [\[1.0.0\] - 2026-10-16](#100---2026-10-16)
   - [TL;DR](#tldr-7)
   - [Added](#added-7)
+
+## [1.5.3] - 2026-12-23
+
+### Changed
+
+- Bundled MSAL.NET (`Microsoft.Identity.Client`) updated from 4.93.0 to 4.94.0 in `src/lib` for Windows PowerShell 5.1 (`net472`) and PowerShell 7 (`netstandard2.0`), as proposed by the dependency check (issue #28).
+  - 4.94.0 has a new direct dependency, `Microsoft.Bcl.Cryptography` 10.0.16, which is now bundled in both folders.
+  - Updated dependencies in both folders: `System.Formats.Asn1` 8.0.1 → 10.0.16, `System.Buffers` 4.5.1 → 4.6.1, `System.Memory` 4.5.5 → 4.6.3, `System.Numerics.Vectors` 4.5.0 → 4.6.1, `System.Runtime.CompilerServices.Unsafe` 6.0.0 → 6.1.2.
+  - `System.ValueTuple.dll` is no longer in `net472`: the 4.6.2 package has no DLL for .NET Framework 4.7.2, because the tuple types are part of the framework.
+  - All versions and hashes are pinned in `dependencies.json`. No changes to the module's commands or parameters.
+- `THIRD-PARTY-NOTICES.md` lists `Microsoft.Bcl.Cryptography`, drops `System.ValueTuple`, and now also lists `System.Security.Cryptography.Cng`, which was already bundled for PowerShell 7 but missing from the notices.
+- `docs/notes/Microsoft.Identity.Client-dependency.md` describes 4.94.0 and its new dependencies.
 
 ## [1.5.2] - 2026-12-19
 
